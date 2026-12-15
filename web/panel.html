@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆核心 · 控制面板</title>
+<link rel="stylesheet" href="/static/panel.css">
+</head>
+<body>
+<div class="panel-app">
+  <aside class="panel-sidebar">
+    <div class="panel-brand">
+      <div class="brand-symbol">🧠</div>
+      <div><strong>记忆核心</strong><small>MEMORY CORE · 控制面板</small></div>
+    </div>
+    <nav class="panel-nav" id="panel-nav">
+      <button data-page="overview" class="active">总览</button>
+      <button data-page="recall">检索</button>
+      <button data-page="entries">条目</button>
+      <button data-page="entities">实体图谱</button>
+      <button data-page="marks">纠错标记</button>
+      <button data-page="dream">做梦报告</button>
+      <button data-page="maintenance">维护与导出</button>
+    </nav>
+    <div class="panel-side-foot"><a href="/brain">← 返回 3D 观测台</a></div>
+  </aside>
+  <main class="panel-main">
+    <header class="panel-topbar">
+      <h1 id="page-title">总览</h1>
+      <div class="connection"><i class="connection-dot"></i><span id="conn-state">本机大脑</span></div>
+    </header>
+    <section class="panel-body">
+
+      <section id="page-overview" class="page">
+        <div id="overview-metrics" class="metric-grid"></div>
+        <article class="card">
+          <div class="card-heading"><h2>快速入口</h2></div>
+          <div class="quick-links">
+            <button class="secondary" data-goto="recall">检索记忆</button>
+            <button class="secondary" data-goto="entries">管理条目</button>
+            <button class="secondary" data-goto="entities">查看实体</button>
+            <button class="secondary" data-goto="dream">运行做梦</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="page-recall" class="page" hidden>
+        <form id="recall-form" class="toolbar">
+          <label class="grow">查询<input id="recall-query" placeholder="输入关键词或问题"></label>
+          <label>条数<select id="recall-limit"><option>5</option><option>10</option><option>20</option></select></label>
+          <button class="primary" type="submit">检索</button>
+        </form>
+        <p id="recall-note" class="note">语义 60% + 关键词 40% + 子串加分；命中条目会回能。</p>
+        <div id="recall-result"></div>
+      </section>
+
+      <section id="page-entries" class="page" hidden>
+        <article class="card">
+          <div class="card-heading"><h2>新建条目</h2><span class="badge badge-draft">可改留痕</span></div>
+          <form id="entry-form" class="form-grid">
+            <label class="wide">内容<textarea id="entry-content" rows="3" required placeholder="记下要保留的事实或判断"></textarea></label>
+            <label>领域 tag<input id="entry-tag" placeholder="如：技术 / 生活"></label>
+            <label>状态<select id="entry-status"><option value="draft">draft</option><option value="final">final</option></select></label>
+            <label class="wide">出处 message_id<input id="entry-mids" placeholder="逗号分隔，可空"></label>
+            <button class="primary wide" type="submit">保存条目</button>
+          </form>
+        </article>
+        <article class="card">
+          <div class="card-heading"><h2>全部条目</h2><button id="entry-reload" class="secondary">刷新</button></div>
+          <div id="entry-list"></div>
+        </article>
+      </section>
+
+      <section id="page-entities" class="page" hidden>
+        <div class="two-col">
+          <article class="card">
+            <div class="card-heading"><h2>实体索引</h2><button id="entity-reload" class="secondary">刷新</button></div>
+            <div id="entity-list"></div>
+          </article>
+          <article class="card">
+            <div class="card-heading"><h2>实体时间线</h2></div>
+            <div id="entity-timeline"><p class="note">点击左侧实体查看时间线。</p></div>
+          </article>
+        </div>
+        <article class="card">
+          <div class="card-heading"><h2>实体共现图</h2><span class="badge badge-final">共享条目的实体对</span></div>
+          <div id="entity-graph"></div>
+        </article>
+      </section>
+
+      <section id="page-marks" class="page" hidden>
+        <article class="card">
+          <div class="card-heading"><h2>打纠错标记</h2><span class="badge badge-draft">记忆不删，召回避开</span></div>
+          <form id="mark-form" class="form-grid">
+            <label>目标类型<select id="mark-type"><option value="entry">entry</option><option value="message">message</option><option value="document">document</option></select></label>
+            <label>目标 id<input id="mark-target-id" type="number" required></label>
+            <label>标记类型<select id="mark-mark"><option value="wrong">wrong 错</option><option value="outdated">outdated 过时</option><option value="uncertain">uncertain 存疑</option><option value="confirmed">confirmed 已确认</option></select></label>
+            <label class="wide">原因<input id="mark-reason" placeholder="为什么标"></label>
+            <label class="wide">更正<input id="mark-correction" placeholder="正确的是什么"></label>
+            <button class="primary wide" type="submit">打标记</button>
+          </form>
+        </article>
+        <article class="card">
+          <div class="card-heading"><h2>全部标记</h2><button id="mark-reload" class="secondary">刷新</button></div>
+          <div id="mark-list"></div>
+        </article>
+      </section>
+
+      <section id="page-dream" class="page" hidden>
+        <div class="toolbar">
+          <p class="note">离线做梦：待归并原话 / 相似可合并 / 高信息量 / 僵尸记忆。</p>
+          <button id="dream-run" class="primary">运行做梦</button>
+        </div>
+        <div id="dream-result"></div>
+      </section>
+
+      <section id="page-maintenance" class="page" hidden>
+        <article class="card">
+          <div class="card-heading"><h2>索引维护</h2></div>
+          <div class="maintenance-actions">
+            <button id="reindex-btn" class="secondary">重建向量索引</button>
+            <button id="graphbuild-btn" class="secondary">重建实体图谱</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-heading"><h2>导出</h2></div>
+          <div class="maintenance-actions">
+            <button id="export-md-btn" class="secondary">导出 Markdown 双链</button>
+            <button id="export-3d-btn" class="secondary">导出 3D HTML</button>
+          </div>
+        </article>
+        <p id="maintenance-log" class="note"></p>
+      </section>
+
+    </section>
+  </main>
+</div>
+<dialog id="history-dialog" class="dialog">
+  <div class="dialog-head"><h2>修改历史</h2><button id="history-close" class="secondary">关闭</button></div>
+  <div id="history-content"></div>
+</dialog>
+<script src="/static/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 数据与模型（本地生成，不入库）
+data/
+models/
+*.db
+memory_core.db
+
+# 备份与临时
+*.bak*
+*.tmp
+tmp/
+_inspect_*.py
+_log*.py
